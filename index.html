@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculadora Pensante</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    text-align:center;
+    margin-top:80px;
+    background:#0f172a;
+    color:white;
+}
+
+input{
+    padding:10px;
+    margin:5px;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    cursor:pointer;
+}
+
+/* animacion pensando */
+#pensando{
+    font-size:80px;
+    margin-top:20px;
+    display:none;
+    animation:mover 1s infinite alternate;
+}
+
+@keyframes mover{
+    from{transform:translateY(0px);}
+    to{transform:translateY(-10px);}
+}
+
+/* burbuja */
+#burbuja{
+    display:none;
+    background:white;
+    color:black;
+    padding:10px;
+    border-radius:15px;
+    width:150px;
+    margin:10px auto;
+}
+
+/* puntos animados */
+.puntos::after{
+    content:"";
+    animation:puntos 1.5s infinite;
+}
+
+@keyframes puntos{
+    0%{content:"";}
+    33%{content:".";}
+    66%{content:"..";}
+    100%{content:"...";}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Calculadora</h1>
+
+<input type="number" id="num1" placeholder="Número 1">
+<input type="number" id="num2" placeholder="Número 2">
+
+<br><br>
+
+<button onclick="calcular('+')">Sumar</button>
+<button onclick="calcular('-')">Restar</button>
+<button onclick="calcular('*')">Multiplicar</button>
+<button onclick="calcular('/')">Dividir</button>
+
+<h2 id="resultado">Resultado:</h2>
+
+<div id="pensando">🤔</div>
+<div id="burbuja">Pensando<span class="puntos"></span></div>
+
+<script>
+
+function calcular(operacion){
+
+let n1 = Number(document.getElementById("num1").value);
+let n2 = Number(document.getElementById("num2").value);
+
+document.getElementById("pensando").style.display="block";
+document.getElementById("burbuja").style.display="block";
+
+setTimeout(function(){
+
+let resultado;
+
+if(operacion=="+"){
+resultado=n1+n2;
+}
+
+if(operacion=="-"){
+resultado=n1-n2;
+}
+
+if(operacion=="*"){
+resultado=n1*n2;
+}
+
+if(operacion=="/"){
+resultado=n1/n2;
+}
+
+document.getElementById("resultado").innerHTML="Resultado: "+resultado;
+
+document.getElementById("pensando").style.display="none";
+document.getElementById("burbuja").style.display="none";
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
